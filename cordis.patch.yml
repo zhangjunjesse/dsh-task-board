@@ -1,0 +1,20 @@
+# Bundle wiring for `dsh plugin add` / registry installs.
+#
+# Sync is off by default and stays off until a repo is configured: with
+# `enabled: false` (or no `repo`) the plugin performs no network I/O at all.
+# Tokens are never written here — they are read from GITHUB_TOKEN / GITLAB_TOKEN
+# in the DSH process environment at call time.
+- insert:
+    - id: task-board
+      name: dsh-task-board
+      config:
+        # Relative to each workspace root, so every session in a workspace shares
+        # one board and the file can travel with the repository.
+        storePath: .dsh/tasks.json
+        # sync:
+        #   enabled: true
+        #   provider: github          # github | gitlab
+        #   repo: owner/repo          # GitLab: group/project or numeric id
+        #   baseUrl: https://gitlab.example.com   # self-hosted only
+        #   tokenEnv: GITHUB_TOKEN
+        #   labelPrefix: 'dsh:'
